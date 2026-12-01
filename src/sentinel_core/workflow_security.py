@@ -22,7 +22,9 @@ _PERSIST_KEY_RE = re.compile(
     r"(?:^|[\s{,])(?:['\"]persist-credentials['\"]|persist-credentials)\s*:"
 )
 _CHECKOUT_RE = re.compile(r"^actions/checkout@[0-9a-fA-F]{40}$")
-_CODEQL_ACTION_RE = re.compile(r"^github/codeql-action/[^@\s]+@([0-9a-fA-F]{40})$")
+_CODEQL_ACTION_RE = re.compile(
+    r"^github/codeql-action/[^@\s]+@([0-9a-f]{40})$", re.ASCII | re.IGNORECASE
+)
 
 
 def _without_yaml_comment(line: str) -> str:

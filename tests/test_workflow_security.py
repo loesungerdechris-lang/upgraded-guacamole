@@ -163,3 +163,14 @@ def test_accepts_synchronized_codeql_updates() -> None:
         for component in ("init", "autobuild", "analyze")
     )
     assert validate_workflow_text(_workflow(steps)) == []
+
+
+def test_codeql_pin_comparison_ignores_repository_casing() -> None:
+    old_sha = "ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd"
+    new_sha = "915412ff23e8b7659517e607487dbeae018f2934"
+    steps = (
+        f"          - uses: GitHub/CodeQL-Action/init@{old_sha}\n"
+        f"          - uses: github/codeql-action/analyze@{new_sha}"
+    )
+    failures = validate_workflow_text(_workflow(steps))
+    assert any("CodeQL actions must use the same commit" in error for error in failures)
